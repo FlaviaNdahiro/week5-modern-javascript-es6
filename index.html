@@ -7,7 +7,7 @@
     <title>Product Explorer | Week 5 Day 3</title>
 
     <style>
-        /* General styling */
+        /* GENERAL STYLING */
         * {
             margin: 0;
             padding: 0;
@@ -22,7 +22,7 @@
             padding: 20px;
         }
 
-        /* Header */
+        /* HEADER */
         header {
             text-align: center;
             background-color: #176b45;
@@ -41,13 +41,13 @@
             font-size: 16px;
         }
 
-        /* Main container */
+        /* MAIN CONTAINER */
         main {
             max-width: 1100px;
             margin: 0 auto;
         }
 
-        /* Statistics dashboard */
+        /* STATISTICS DASHBOARD */
         .statistics {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
@@ -75,7 +75,7 @@
             color: #222;
         }
 
-        /* Filter controls */
+        /* SEARCH AND FILTERS */
         .filters {
             display: flex;
             flex-wrap: wrap;
@@ -101,14 +101,14 @@
             box-shadow: 0 0 0 2px rgba(23, 107, 69, 0.12);
         }
 
-        /* Results information */
+        /* RESULTS COUNT */
         #results-count {
             margin: 15px 0;
             color: #555;
             font-weight: bold;
         }
 
-        /* Product grid */
+        /* PRODUCT GRID */
         #products-container {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -116,7 +116,7 @@
             margin-top: 20px;
         }
 
-        /* Product cards */
+        /* PRODUCT CARDS */
         .product-card {
             background-color: white;
             padding: 22px;
@@ -137,12 +137,40 @@
             margin-bottom: 12px;
         }
 
-        .product-card p {
-            margin: 7px 0;
-            color: #555;
+        /* CATEGORY BADGES */
+        .category-badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 15px;
         }
 
-        /* Empty search results */
+        .category-badge.electronics {
+            background-color: #dbeafe;
+            color: #1d4ed8;
+        }
+
+        .category-badge.accessories {
+            background-color: #dcfce7;
+            color: #15803d;
+        }
+
+        /* PRODUCT PRICE */
+        .product-price {
+            font-size: 20px;
+            font-weight: bold;
+            color: #176b45;
+            margin: 12px 0;
+        }
+
+        .product-category {
+            color: #666;
+            font-size: 14px;
+        }
+
+        /* EMPTY SEARCH RESULTS */
         .empty-message {
             grid-column: 1 / -1;
             text-align: center;
@@ -152,7 +180,7 @@
             color: #777;
         }
 
-        /* Responsive design */
+        /* TABLET RESPONSIVENESS */
         @media (max-width: 768px) {
             .statistics {
                 grid-template-columns: repeat(2, 1fr);
@@ -163,6 +191,7 @@
             }
         }
 
+        /* MOBILE RESPONSIVENESS */
         @media (max-width: 500px) {
             body {
                 padding: 12px;
@@ -190,15 +219,16 @@
 
 <body>
 
+    <!-- HEADER -->
     <header>
         <h1>Product Explorer</h1>
-        <p>Week 5 Day 3 - Modern JavaScript ES6+</p>
     </header>
 
     <main>
 
-        <!-- Product statistics -->
+        <!-- PRODUCT STATISTICS -->
         <section class="statistics">
+
             <div class="stat-card">
                 <h3>Total Products</h3>
                 <p id="total-products">0</p>
@@ -218,10 +248,12 @@
                 <h3>Average Price</h3>
                 <p id="average-price">0 RWF</p>
             </div>
+
         </section>
 
-        <!-- Search and filters -->
+        <!-- SEARCH AND FILTER CONTROLS -->
         <section class="filters">
+
             <input
                 type="text"
                 id="search-input"
@@ -241,16 +273,18 @@
                 <option value="price-asc">Price (Low to High)</option>
                 <option value="price-desc">Price (High to Low)</option>
             </select>
+
         </section>
 
-        <!-- Results count -->
+        <!-- RESULTS COUNT -->
         <p id="results-count" aria-live="polite"></p>
 
-        <!-- Products -->
+        <!-- PRODUCTS DISPLAY -->
         <section id="products-container"></section>
 
     </main>
 
+    <!-- JAVASCRIPT MODULE -->
     <script type="module" src="/src/main.js"></script>
 
 </body>

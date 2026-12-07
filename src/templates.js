@@ -1,11 +1,24 @@
+
 // REUSABLE PRODUCT CARD TEMPLATE
 
 export function productCard({ id, name, price, category }) {
+    const categoryClass = category.toLowerCase();
+
     return `
-        <div class="product-card" data-id="${id}">
+        <article class="product-card" data-id="${id}">
+            <span class="category-badge ${categoryClass}">
+                ${category}
+            </span>
+
             <h2>${name}</h2>
-            <p>Price: ${price.toLocaleString()} RWF</p>
-            <p>Category: ${category}</p>
-        </div>
+
+            <p class="product-price">
+                ${price.toLocaleString()} RWF
+            </p>
+
+            <p class="product-category">
+                Category: ${category}
+            </p>
+        </article>
     `;
 }
