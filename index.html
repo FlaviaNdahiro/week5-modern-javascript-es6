@@ -52,18 +52,26 @@
         <p>Week 5 Day 3 - Modern JavaScript ES6+</p>
     </header>
 
-    <main>
-     <input
-    type="search"
-    id="search-input"
-    placeholder="Search products by name..."
-    aria-label="Search products"
-/>
+   
+<main>
+    <input
+        type="search"
+        id="search-input"
+        placeholder="Search products by name..."
+        aria-label="Search products"
+    />
 
-<p id="results-count"></p>
+    <select id="category-filter" aria-label="Filter by category">
+        <option value="all">All Categories</option>
+        <option value="Electronics">Electronics</option>
+        <option value="Accessories">Accessories</option>
+    </select>
 
-<div id="products-container" class="products-grid"></div>
-    </main>
+    <p id="results-count"></p>
+
+    <div id="products-container" class="products-grid"></div>
+</main>
+
 
     <script type="module" src="/src/main.js"></script>
 </body>
