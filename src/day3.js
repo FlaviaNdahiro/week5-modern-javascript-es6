@@ -1,12 +1,9 @@
+
 // ==========================================
-// WEEK 5 - DAY 3
-// MODERN JAVASCRIPT (ES6+)
+// PART 1: DESTRUCTURING
 // ==========================================
 
-// PART 1: DESTRUCTURING DRILLS
-
-// Question 1: Array Destructuring
-
+// 1. Array Destructuring
 const rgb = [255, 128, 0];
 
 const [red, green, blue] = rgb;
@@ -16,12 +13,10 @@ console.log("Red:", red);
 console.log("Green:", green);
 console.log("Blue:", blue);
 
+// 2. Array Destructuring with Rest
+const medals = ["gold", "silver", "bronze", "4th", "5th"];
 
-// Question 2: Array Destructuring with Rest
-
-const positions = ["gold", "silver", "bronze", "4th", "5th"];
-
-const [first, second, third, ...others] = positions;
+const [first, second, third, ...others] = medals;
 
 console.log("\nMEDAL POSITIONS");
 console.log("First:", first);
@@ -29,9 +24,7 @@ console.log("Second:", second);
 console.log("Third:", third);
 console.log("Others:", others);
 
-
-// Question 3: Object Destructuring
-
+// 3. Nested Object Destructuring
 const movie = {
     title: "Inkotanyi",
     year: 2023,
@@ -53,29 +46,33 @@ console.log("Release Year:", releaseYear);
 console.log("IMDB Rating:", imdb);
 console.log("Director:", director);
 
-
-// Question 4: Destructuring Function Parameters
-
-function describePlace({ name, district, population = "unknown" }) {
+// 4. Function Parameter Destructuring
+function describePlace({
+    name,
+    district,
+    population = "unknown"
+}) {
     return `${name} is located in ${district}. Population: ${population}.`;
 }
 
 console.log("\nPLACE DESCRIPTION");
 
-console.log(describePlace({
-    name: "Kigali",
-    district: "Gasabo",
-    population: 500000
-}));
+console.log(
+    describePlace({
+        name: "Kigali",
+        district: "Gasabo",
+        population: 500000
+    })
+);
 
-console.log(describePlace({
-    name: "Huye",
-    district: "Huye"
-}));
+console.log(
+    describePlace({
+        name: "Huye",
+        district: "Huye"
+    })
+);
 
-
-// Question 5: Object.entries() with Destructuring
-
+// 5. Object.entries() Destructuring
 const scores = {
     JavaScript: 90,
     React: 85,
@@ -89,9 +86,7 @@ for (const [subject, score] of Object.entries(scores)) {
     console.log(`${subject}: ${score}`);
 }
 
-
-// Question 6: Swap Variables with Destructuring
-
+// 6. Swapping Variables
 let a = 10;
 let b = 20;
 
@@ -107,23 +102,21 @@ console.log("b:", b);
 
 
 // ==========================================
-// PART 2: SPREAD AND REST DRILLS
+// PART 2: SPREAD AND REST OPERATORS
 // ==========================================
 
-// Question 1: Merge Arrays and Remove Duplicates
+// 1. Array Spread and Removing Duplicates
+const frontendSkills = ["HTML", "CSS", "JavaScript", "React"];
+const backendSkills = ["Node.js", "Express", "JavaScript"];
 
-const frontend = ["HTML", "CSS", "JavaScript", "React"];
-
-const backend = ["JavaScript", "Node.js", "Express", "React"];
-
-const allSkills = [...new Set([...frontend, ...backend])];
+const combinedSkills = [
+    ...new Set([...frontendSkills, ...backendSkills])
+];
 
 console.log("\nCOMBINED SKILLS");
-console.log(allSkills);
+console.log(combinedSkills);
 
-
-// Question 2: Merge Objects Using Spread
-
+// 2. Object Spread Operator
 const defaults = {
     theme: "light",
     language: "English",
@@ -143,10 +136,7 @@ const settings = {
 console.log("\nUSER SETTINGS");
 console.log(settings);
 
-
-
-// Question 3: Remove Password Using Rest
-
+// 3. Object Rest Syntax
 const user = {
     name: "Flavia Ndahiro",
     email: "flavia@example.com",
@@ -158,85 +148,117 @@ const { password, ...safeUser } = user;
 console.log("\nSAFE USER DETAILS");
 console.log(safeUser);
 
-console.log("Password:", password);
+// Password is deliberately not displayed.
 
-// Question 4: Immutable Task Updates
-
+// 4. Immutable Array Operations
 const tasks = [
     { id: 1, text: "Learn HTML", done: true },
     { id: 2, text: "Learn CSS", done: false },
     { id: 3, text: "Learn JavaScript", done: false }
 ];
 
-// Add a task
-const addTask = (tasks, newTask) => [...tasks, newTask];
+function addTask(taskList, newTask) {
+    return [...taskList, newTask];
+}
 
-// Remove a task
-const removeTask = (tasks, id) => tasks.filter(task => task.id !== id);
+function removeTask(taskList, taskId) {
+    return taskList.filter(task => task.id !== taskId);
+}
 
-// Toggle task completion
-const toggleTask = (tasks, id) => tasks.map(task => task.id === id ? { ...task, done: !task.done } : task);
+function toggleTask(taskList, taskId) {
+    return taskList.map(task =>
+        task.id === taskId
+            ? { ...task, done: !task.done }
+            : task
+    );
+}
 
-// Rename a task
-const renameTask = (tasks, id, text) => tasks.map(task => task.id === id ? { ...task, text } : task);
-
+function renameTask(taskList, taskId, newText) {
+    return taskList.map(task =>
+        task.id === taskId
+            ? { ...task, text: newText }
+            : task
+    );
+}
 
 console.log("\nORIGINAL TASKS");
 console.log(tasks);
 
+const tasksAfterAdding = addTask(tasks, {
+    id: 4,
+    text: "Learn React",
+    done: false
+});
+
 console.log("\nAFTER ADDING TASK");
-console.log(addTask(tasks, { id: 4, text: "Learn React", done: false }));
+console.log(tasksAfterAdding);
+
+const tasksAfterRemoving = removeTask(tasks, 1);
 
 console.log("\nAFTER REMOVING TASK");
-console.log(removeTask(tasks, 1));
+console.log(tasksAfterRemoving);
+
+const tasksAfterToggling = toggleTask(tasks, 2);
 
 console.log("\nAFTER TOGGLING TASK");
-console.log(toggleTask(tasks, 2));
+console.log(tasksAfterToggling);
+
+const tasksAfterRenaming = renameTask(
+    tasks,
+    3,
+    "Learn Modern JavaScript"
+);
 
 console.log("\nAFTER RENAMING TASK");
-console.log(renameTask(tasks, 3, "Learn Modern JavaScript"));
+console.log(tasksAfterRenaming);
 
-// Question 5: Average Using Rest Parameters
-
+// 5. Rest Parameters and reduce()
 function average(...nums) {
-    if (nums.length === 0) return 0;
+    if (nums.length === 0) {
+        return 0;
+    }
 
-    const total = nums.reduce((sum, num) => sum + num, 0);
+    const total = nums.reduce((sum, number) => sum + number, 0);
 
     return total / nums.length;
 }
 
 console.log("\nAVERAGE CALCULATIONS");
 console.log("Average of 10, 20, 30:", average(10, 20, 30));
-console.log("Average of 50, 70, 90, 100:", average(50, 70, 90, 100));
+console.log(
+    "Average of 50, 70, 90, 100:",
+    average(50, 70, 90, 100)
+);
 console.log("Average with no numbers:", average());
 
 
-// PART 3: TEMPLATE LITERALS
+// ==========================================
+// PART 3: TEMPLATE LITERALS AND MODULES
+// ==========================================
 
+// 1. Template Literals
 const studentName = "Flavia Ndahiro";
 const course = "Advanced Frontend Web Development";
 const week = 5;
 const day = 3;
 
-console.log("\nSTUDENT COURSE INFORMATION");
-
-const introduction = `My name is ${studentName}.
+const studentInfo = `
+My name is ${studentName}.
 I am studying ${course}.
-This is Week ${week}, Day ${day}.`;
+This is Week ${week}, Day ${day}.
+`;
 
-console.log(introduction);
+console.log("\nSTUDENT COURSE INFORMATION");
+console.log(studentInfo);
 
-
-// HTML TEMPLATE LITERALS
-
+// 2. Dynamic HTML Template Literal
 const product = {
     name: "Laptop",
     price: 750000,
     category: "Electronics"
 };
 
-const productCard = `
+const productHTML = `
     <div class="product-card">
         <h2>${product.name}</h2>
         <p>Price: ${product.price} RWF</p>
@@ -245,4 +267,4 @@ const productCard = `
 `;
 
 console.log("\nPRODUCT HTML TEMPLATE");
-console.log(productCard);
+console.log(productHTML);
