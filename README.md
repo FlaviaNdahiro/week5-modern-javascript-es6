@@ -1,44 +1,63 @@
-# Week 5 Day 3 - Modern JavaScript ES6+
+# Product Explorer - Modern JavaScript ES6+
 
-Advanced Frontend Web Development - SheCanCode.
+A practical JavaScript ES6+ project demonstrating modern JavaScript concepts through coding exercises and an interactive Product Explorer application.
 
 ## Project Overview
 
-A JavaScript project demonstrating modern ES6+ features through practical exercises and a Product Explorer application.
+Product Explorer is a responsive web application that displays products with their prices and categories. Users can search, filter, and sort products while viewing product statistics.
 
-## Topics Covered
+## Features
+
+- Display six products.
+- Search products by name.
+- Filter products by category.
+- Sort products alphabetically (A-Z).
+- Sort products by price (low to high).
+- Sort products by price (high to low).
+- Display product statistics:
+  - Total products.
+  - Electronics count.
+  - Accessories count.
+  - Average product price.
+- Show category badges on product cards.
+- Display prices formatted in RWF.
+- Show a message when no products match the search.
+- Responsive layout for desktop, tablet, and mobile devices.
+
+## JavaScript ES6+ Concepts
 
 ### Part 1: Destructuring
-- Array destructuring
-- Object destructuring
-- Renaming and default values
-- Nested destructuring
-- Function parameter destructuring
-- Object.entries()
-- Swapping variables
+
+- Array destructuring.
+- Object destructuring.
+- Renaming variables.
+- Default values.
+- Nested destructuring.
+- Function parameter destructuring.
+- Object.entries().
+- Swapping variables.
 
 ### Part 2: Spread and Rest
-- Array spread
-- Removing duplicates using Set
-- Object spread
-- Object rest
-- Immutable array operations
-- Rest parameters
-- Array methods: map(), filter(), reduce()
+
+- Array spread operator.
+- Removing duplicate values using Set.
+- Object spread operator.
+- Object rest syntax.
+- Immutable array operations.
+- Rest parameters.
+- map(), filter(), and reduce().
 
 ### Part 3: Template Literals and Modules
-- Template literals
-- Multiline strings
-- HTML templates
-- Reusable product card functions
-- Named exports and imports
-- JavaScript ES modules
 
-## Product Explorer
+- Template literals.
+- Multiline strings.
+- Dynamic HTML templates.
+- Reusable product card functions.
+- Named exports and imports.
+- JavaScript ES modules.
 
-The application displays six products with their names, prices, and categories.
+## Technologies Used
 
-## Technologies
 - HTML5
 - CSS3
 - JavaScript ES6+
@@ -49,18 +68,30 @@ The application displays six products with their names, prices, and categories.
 
 ```text
 week5-modern-javascript-es6/
-├── index.html
-├── package.json
-├── package-lock.json
-├── README.md
-└── src/
-    ├── day3.js
-    ├── data.js
-    ├── templates.js
-    └── main.js
+|-- index.html
+|-- package.json
+|-- package-lock.json
+|-- README.md
+|-- src/
+    |-- day3.js
+    |-- data.js
+    |-- templates.js
+    |-- main.js
 ```
 
-## How to Run
+## Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/FlaviaNdahiro/week5-modern-javascript-es6.git
+```
+
+Navigate into the project folder:
+
+```bash
+cd week5-modern-javascript-es6
+```
 
 Install dependencies:
 
@@ -68,19 +99,23 @@ Install dependencies:
 npm install
 ```
 
-Start development server:
+## Run the Application
+
+Start the development server:
 
 ```bash
 npm run dev
 ```
 
-Build for production:
+Open the local URL displayed in your terminal.
+
+## Build for Production
 
 ```bash
 npm run build
 ```
 
-Run JavaScript exercises:
+## Run JavaScript Exercises
 
 ```bash
 node ./src/day3.js
@@ -88,4 +123,6 @@ node ./src/day3.js
 
 ## Author
 
-Flavia Ndahiro
+**Flavia Ndahiro**
+
+GitHub: https://github.com/FlaviaNdahiro
