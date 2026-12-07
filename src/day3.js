@@ -210,3 +210,39 @@ console.log("\nAVERAGE CALCULATIONS");
 console.log("Average of 10, 20, 30:", average(10, 20, 30));
 console.log("Average of 50, 70, 90, 100:", average(50, 70, 90, 100));
 console.log("Average with no numbers:", average());
+
+
+// PART 3: TEMPLATE LITERALS
+
+const studentName = "Flavia Ndahiro";
+const course = "Advanced Frontend Web Development";
+const week = 5;
+const day = 3;
+
+console.log("\nSTUDENT COURSE INFORMATION");
+
+const introduction = `My name is ${studentName}.
+I am studying ${course}.
+This is Week ${week}, Day ${day}.`;
+
+console.log(introduction);
+
+
+// HTML TEMPLATE LITERALS
+
+const product = {
+    name: "Laptop",
+    price: 750000,
+    category: "Electronics"
+};
+
+const productCard = `
+    <div class="product-card">
+        <h2>${product.name}</h2>
+        <p>Price: ${product.price} RWF</p>
+        <p>Category: ${product.category}</p>
+    </div>
+`;
+
+console.log("\nPRODUCT HTML TEMPLATE");
+console.log(productCard);

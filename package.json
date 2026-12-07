@@ -1,0 +1,15 @@
+{
+  "name": "week5-modern-javascript-es6",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Week 5 Day 3 Modern JavaScript ES6+ exercises",
+  "author": "Flavia Ndahiro",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^8.4.1"
+  }
+}
